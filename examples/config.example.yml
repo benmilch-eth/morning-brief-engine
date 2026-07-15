@@ -1,0 +1,27 @@
+# Copy to config.yml and edit. Env vars ($VAR / ${VAR}) are expanded.
+llm:
+  deepseek_model: deepseek-chat
+  anthropic_model: claude-haiku-4-5     # fallback if DeepSeek is unset/errors
+  max_tokens: 4000
+  temperature: 0.4
+
+prompt: examples/prompt.example.md
+
+sources:
+  - type: shell                          # pull anything a CLI can produce (e.g. an ADO board export)
+    label: Board
+    cmd: "ado export MyProgram=1001"     # see ado-toolkit
+  - type: imap_email                     # recent inbox headers
+    label: Inbox (last 24h)
+    host: imap.gmail.com
+    user: ${MAIL_USER}
+    password: ${MAIL_APP_PASSWORD}
+    since_hours: 24
+    max_items: 40
+  - type: json_file
+    label: Calendar
+    path: examples/calendar.json
+
+output:
+  markdown: brief.md
+  # pdf: brief.pdf                        # uncomment (needs weasyprint) or pass --pdf

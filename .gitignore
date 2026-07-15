@@ -1,0 +1,10 @@
+.env
+config.yml
+brief.md
+brief.pdf
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+dist/
+build/
